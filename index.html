@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahil Tiwari | Software Developer</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Tactical HUD Overlay (Only visible on desktop) -->
+    <div id="hud-overlay">
+        <div class="hud-corner top-left"></div>
+        <div class="hud-corner top-right"></div>
+        <div class="hud-corner bottom-left"></div>
+        <div class="hud-corner bottom-right"></div>
+    </div>
+
+    <!-- Interactive Canvases -->
+    <canvas id="bg-canvas"></canvas>
+    <canvas id="cursor-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#home" class="logo" data-color="0, 240, 255">
+            <span class="cyber-scan" data-text="SAHIL">SKILER</span><span class="highlight-cyan">.</span><span class="logo-dev">dev()</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#home" class="nav-item" data-color="0, 240, 255">Home</a></li>
+            <li><a href="#skills" class="nav-item" data-color="0, 240, 255">Skills</a></li>
+            <li><a href="#education" class="nav-item" data-color="0, 240, 255">Education</a></li>
+            <li><a href="#projects" class="nav-item" data-color="0, 240, 255">Projects</a></li>
+            <li><a href="#contact" class="nav-item" data-color="0, 240, 255">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home">
+        <div class="hero-content fade-up">
+            
+            <!-- Cyber Vertical Profile Image -->
+            <div class="profile-img-container interactive-element" data-color="0, 240, 255">
+                <img src="assets/profile.png" alt="Sahil Tiwari" class="profile-img">
+            </div>
+            
+            <!-- Text Content -->
+            <div class="hero-text">
+                <span class="hero-greeting typing-effect" data-text="INITIALIZING SYSTEM..."></span>
+                
+                <h1 class="hero-title">HELLO, I'M <br>
+                    <span class="highlight-cyan cyber-scan" data-text="SAHIL TIWARI">SAHIL KUMAR TIWARI</span>
+                </h1>
+                
+                <p class="hero-subtitle typing-subtitle" data-text="Software Developer | AI & Data Analytics Enthusiast"></p>
+                
+                <div class="magnetic-wrap">
+                    <a href="assets/resume.pdf" download="Sahil_Tiwari_Resume.pdf" class="cyber-btn magnetic-btn interactive-element" data-color="255, 0, 128">
+                        <span><i class="fas fa-download"></i> Download Resume</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title fade-up">Tech <span class="highlight-purple">Arsenal</span></h2>
+        <div class="skills-grid">
+            
+            <div class="skill-category glass-panel fade-up delay-1">
+                <h3>Core Languages</h3>
+                <div class="skill-item">
+                    <div class="skill-info"><span>Python</span> <span>95%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" data-width="95%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info"><span>C++</span> <span>85%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" data-width="85%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info"><span>Java</span> <span>80%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" data-width="80%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info"><span>SQL</span> <span>90%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" data-width="90%"></div></div>
+                </div>
+            </div>
+
+            <div class="skill-category glass-panel fade-up delay-2">
+                <h3>Specializations & Tools</h3>
+                <div class="skill-item">
+                    <div class="skill-info"><span>Machine Learning & AI</span> <span>85%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" data-width="85%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info"><span>Data Analytics (Pandas/Power BI)</span> <span>90%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" data-width="90%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info"><span>Data Structures & Algorithms</span> <span>85%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" data-width="85%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info"><span>Git / GitHub</span> <span>95%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" data-width="95%"></div></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <h2 class="section-title fade-up">System <span class="highlight-cyan">Log</span> // Education</h2>
+        <div class="terminal-window tilt-panel glass-panel fade-up delay-1">
+            <div class="terminal-header">
+                <div class="terminal-buttons">
+                    <div class="btn-dot btn-red"></div>
+                    <div class="btn-dot btn-yellow"></div>
+                    <div class="btn-dot btn-green"></div>
+                </div>
+                <div class="terminal-title">bash - root@sahil-dev</div>
+            </div>
+            <div class="terminal-body">
+                <div class="terminal-line">
+                    <span class="prompt">guest@sys:</span><span class="path">~</span>$ <span class="command">cat education_history.json</span>
+                </div>
+                <div class="output">
+                    <p><span>[ CURRENT ]</span> Bachelor of Computer Applications (BCA)</p>
+                    <p>&nbsp;&nbsp;&nbsp;&nbsp;> Location: LNCT University, Bhopal</p>
+                    <p>&nbsp;&nbsp;&nbsp;&nbsp;> Status: Ongoing</p>
+                    <p>&nbsp;&nbsp;&nbsp;&nbsp;> Metric: <span style="color: var(--text-light)">Current CGPA: 9.0</span></p>
+                    <br>
+                    <p><span>[ PREVIOUS ]</span> Advanced Diploma in Computer Applications</p>
+                    <p>&nbsp;&nbsp;&nbsp;&nbsp;> Focus: Foundational IT, Software Dev</p>
+                    <p>&nbsp;&nbsp;&nbsp;&nbsp;> Status: Completed successfully.</p>
+                </div>
+                <br>
+                <div class="terminal-line">
+                    <span class="prompt">guest@sys:</span><span class="path">~</span>$ <span class="command animate-pulse">_</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2 class="section-title fade-up">Executed <span class="highlight-purple">Protocols</span></h2>
+        <div class="projects-grid">
+            
+            <!-- Project 1 -->
+            <div class="project-card glass-panel tilt-panel fade-up delay-1 interactive-element" data-color="122, 4, 235">
+                <i class="fas fa-gamepad project-icon"></i>
+                <h3 class="project-title">Python Arcade Classics</h3>
+                <p class="project-desc">Engineered fully playable clones of Flappy Bird and Snake using the Pygame library. Implemented collision detection, scoring systems, and dynamic difficulty scaling.</p>
+                <div class="project-tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">Pygame</span>
+                    <span class="tag">Game Dev</span>
+                </div>
+                <a href="https://github.com/skiler-99/Legacy-Projects" target="_blank" class="project-link" data-color="122, 4, 235">Source Code <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card glass-panel tilt-panel fade-up delay-2 interactive-element" data-color="122, 4, 235">
+                <i class="fas fa-database project-icon"></i>
+                <h3 class="project-title">Steam Store Analysis</h3>
+                <p class="project-desc">Extracted insights from a massive Kaggle dataset of Steam games. Utilized Pandas for extensive data cleaning, formatting, and exploratory data analysis.</p>
+                <div class="project-tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">Pandas</span>
+                    <span class="tag">Data Analytics</span>
+                </div>
+                <a href="https://github.com/skiler-99/skiler-99" class="project-link" data-color="122, 4, 235">Source Code <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title fade-up">Establish <span class="highlight-cyan">Connection</span></h2>
+        <div class="contact-container">
+            
+            <div class="contact-info fade-up delay-1">
+                <h3>Open Hailing Frequencies</h3>
+                <p>Currently open to new opportunities, collaborations, and data-driven projects. Feel free to reach out via the secure form or connect on professional networks.</p>
+                
+                <div class="social-links">
+                    <div class="magnetic-wrap"><a href="https://github.com/skiler-99" class="social-icon magnetic-btn interactive-element" data-color="0, 240, 255" title="GitHub"><i class="fab fa-github"></i></a></div>
+                    <div class="magnetic-wrap"><a href="https://www.linkedin.com/in/sahil-tiwari-71760135a/" class="social-icon magnetic-btn interactive-element" data-color="0, 240, 255" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+                    <div class="magnetic-wrap"><a href="mailto:skilerworlds@gmail.com" class="social-icon magnetic-btn interactive-element" data-color="0, 240, 255" title="Email"><i class="fas fa-envelope"></i></a></div>
+                    <div class="magnetic-wrap"><a href="http://www.youtube.com/@SkilerWorlds" target="_blank" class="social-icon magnetic-btn interactive-element" data-color="255, 0, 128" title="YouTube"><i class="fab fa-youtube"></i></a></div>
+                </div>
+            </div>
+
+            <form class="contact-form glass-panel fade-up delay-2" action="https://formspree.io/f/mrendbpv" method="POST">
+                <div class="input-group">
+                    <!-- Added name="name" -->
+                    <input type="text" name="name" class="interactive-element" data-color="0, 240, 255" placeholder="Your Designation / Name" required>
+                    <span class="input-highlight"></span>
+                </div>
+                <div class="input-group">
+                    <!-- Added name="email" -->
+                    <input type="email" name="email" class="interactive-element" data-color="0, 240, 255" placeholder="Communication Channel (Email)" required>
+                    <span class="input-highlight"></span>
+                </div>
+                <div class="input-group">
+                    <!-- Added name="message" -->
+                    <textarea name="message" class="interactive-element" data-color="0, 240, 255" placeholder="Transmission Data (Message)..." required></textarea>
+                    <span class="input-highlight"></span>
+                </div>
+    
+                <div class="magnetic-wrap" style="width: 100%;">
+                    <button type="submit" class="submit-btn magnetic-btn interactive-element" data-color="255, 0, 128">Transmit Message</button>
+                </div>
+            </form>
+
+        </div>
+    </section>
+
+    </section>
+
+    <!-- Hidden Arcade Caption -->
+    <p class="hidden-caption interactive-element" data-color="0, 240, 255">
+        This background is actually playable, just catch one spaceship !!!!
+    </p>
+
+    <script src="script.js"></script>
+</body>
+</html>
