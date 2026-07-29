@@ -1,6 +1,6 @@
 # Developer Portfolio
 
-A high-tech, interactive, and fully responsive developer portfolio built with modern web technologies. It features an immersive space arcade background engine, custom tactical HUD overlays, and sleek cyberpunk visual aesthetics.
+A high-tech, interactive, and fully responsive developer portfolio built with modern web technologies. It features an immersive space arcade background engine, custom tactical HUD overlays, and sleek cyberstyle visual aesthetics.
 
 ![Portfolio Preview](https://img.shields.io/badge/Status-Live-00f0ff?style=for-the-badge&logo=github)
 ![Tech Stack](https://img.shields.io/badge/HTML5%20%7C%20CSS3%20%7C%20JavaScript-8b5cf6?style=for-the-badge)
@@ -9,7 +9,7 @@ A high-tech, interactive, and fully responsive developer portfolio built with mo
 
 ## ⚡ Key Features
 
-*   **🕹️ Playable Background Arcade:** The background isn't just static art—it's a fully functional space arcade engine where laser-shooting spaceships battle autonomous UFOs. Visitors can even click to take manual control of a ship!
+*   **🕹️ Playable Background Arcade:** The background isn't just static art—it's a fully functional space arcade engine where laser-shooting spaceships battle                 autonomous UFOs. Visitors can even click to take manual control of a ship!
 *   **🎯 Tactical Screen HUD:** Dynamic desktop HUD framing that reacts in real-time when linking to a ship or scoring kills.
 *   **🖱️ Custom Cyber Cursor:** Dynamic canvas-based cursor featuring smooth trailing vectors and reactive UI hover states.
 *   **💎 Glassmorphism UI:** Advanced frosted-glass panels with interactive mouse-tracking gradients and smooth tilt effects.
