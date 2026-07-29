@@ -23,13 +23,3 @@ A high-tech, interactive, and fully responsive developer portfolio built with mo
 *   **HTML5** - Semantic structure and layout architecture.
 *   **CSS3** - Custom properties, advanced grid/flexbox layouts, clip-paths, and animations.
 *   **JavaScript (ES6+)** - Canvas API for custom cursor rendering and the space arcade game loop.
-
----
-
-## 🚀 Getting Started Locally
-
-To run or modify this project on your local machine, follow these steps:
-
-1. **Clone the repository:**
-   ```bash
-   git clone [https://github.com/yourusername/yourusername.github.io.git](https://github.com/yourusername/yourusername.github.io.git)
