@@ -1,4 +1,4 @@
-# 🌌 Cyberpunk Developer Portfolio
+# Developer Portfolio
 
 A high-tech, interactive, and fully responsive developer portfolio built with modern web technologies. It features an immersive space arcade background engine, custom tactical HUD overlays, and sleek cyberpunk visual aesthetics.
 
