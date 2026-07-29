@@ -9,7 +9,8 @@ A high-tech, interactive, and fully responsive developer portfolio built with mo
 
 ## ⚡ Key Features
 
-*   **🕹️ Playable Background Arcade:** The background isn't just static art—it's a fully functional space arcade engine where laser-shooting spaceships battle                 autonomous UFOs. Visitors can even click to take manual control of a ship!
+*   **🕹️ Playable Background Arcade:** The background isn't just static art—it's a fully functional space arcade engine where laser-shooting spaceships battle autonomous UFOs. 
+            Visitors can even click to take manual control of a ship!
 *   **🎯 Tactical Screen HUD:** Dynamic desktop HUD framing that reacts in real-time when linking to a ship or scoring kills.
 *   **🖱️ Custom Cyber Cursor:** Dynamic canvas-based cursor featuring smooth trailing vectors and reactive UI hover states.
 *   **💎 Glassmorphism UI:** Advanced frosted-glass panels with interactive mouse-tracking gradients and smooth tilt effects.
