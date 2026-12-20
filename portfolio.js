@@ -50,7 +50,7 @@ window.portfolio = {
   "intro": "I’m a Data Analyst and BCA student specializing in AI and data analytics at LNCT University. I use Python, SQL and Power BI to study customer behaviour.",
   "status": "Open to opportunities",
   "location": "Bhopal, India",
-  "portrait": "assets/profile.png",
+  "portrait": "assets/sahil-profile-transparent.png",
   "resume": "assets/Sahil-Resume-2.pdf",
   "email": "sahilkt345@gmail.com",
   "phone": "",
@@ -60,7 +60,7 @@ window.portfolio = {
   "portraitCrop": {
     "zoom": 1,
     "x": 50,
-    "y": 19
+    "y": 50
   },
   "skills": [
     {

@@ -89,6 +89,7 @@ h1{font-size:clamp(55px,5.35vw,79px);font-weight:800;letter-spacing:-.058em;line
 .photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
 .cutout{clip-path:url(#portrait-clip)}
 .cutout img{position:absolute;bottom:0;left:-3.2%;width:101%;height:111%;object-position:50% 0}
+.profile-cutout img{left:4%;width:92%;object-position:50% 43%}
 .dots{position:absolute;width:26%;height:29%;background:radial-gradient(circle,#b3d0ff 1.7px,transparent 2px) 0 0/15px 15px}
 .one{top:8%;left:9%}
 .two{bottom:8%;right:5%}

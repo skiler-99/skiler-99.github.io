@@ -66,20 +66,23 @@ const portraitMarkup=`
   <div class="photo"><img alt="" draggable="false" fetchpriority="high"></div>
   ${charts}<i class="plus a"></i><i class="plus b"></i>`;
 
+const profileCutout='assets/sahil-profile-transparent.png';
+const portraitCutouts=new Set(['assets/portrait.png','assets/sahil-portrait.png',profileCutout]);
 function defaultCrop(path){
-  return {zoom:1,x:50,y:path==='assets/portrait.png'?50:25};
+  return {zoom:1,x:50,y:portraitCutouts.has(path)?50:25};
 }
 function applyPortraitCrop(img,crop){
   // Matching the position and scale origin lets the full original slide
   // across the frame at any zoom without leaving an uncovered edge.
   const origin=crop.x+'% '+crop.y+'%';
-  img.style.objectPosition=img.parentElement.classList.contains('cutout')?'50% 0':origin;
+  img.style.objectPosition=img.parentElement.classList.contains('cutout')?'':origin;
   img.style.transformOrigin=origin;
   img.style.transform='scale('+crop.zoom+')';
 }
 function setPortrait(frame,src,path,crop){
   const img=frame.querySelector('.photo img');
-  img.parentElement.classList.toggle('cutout',path==='assets/portrait.png');
+  img.parentElement.classList.toggle('cutout',portraitCutouts.has(path));
+  img.parentElement.classList.toggle('profile-cutout',path===profileCutout);
   applyPortraitCrop(img,crop||defaultCrop(path));
   img.src=src;
 }
