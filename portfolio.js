@@ -108,17 +108,6 @@ window.portfolio = {
       ]
     },
     {
-      "title": "Steam Store Analysis",
-      "tools": "Python, Pandas, SQL",
-      "summary": "I’m building a pipeline to compare Steam games and explore trends in player behavior.",
-      "method": "I use the Kaggle API to collect Steam Store data, clean inconsistent fields and handle missing values with Pandas. I use SQL to prepare comparable groups of games for statistical analysis.",
-      "result": "I’m refining the data cleaning steps so I can repeat the analysis when the dataset changes.",
-      "current": true,
-      "cover": "Churn",
-      "image": "assets/steam-store.svg",
-      "link": "https://github.com/skiler-99/skiler-99"
-    },
-    {
       "title": "Python Arcade Classics",
       "tools": "Python, Pygame",
       "summary": "I built arcade games in Python to experiment with movement, collisions and scoring.",
