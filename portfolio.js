@@ -2,15 +2,15 @@
 window.portfolio = {
   "appearance": {
     "theme": "dark",
-    "headingFont": "system",
-    "bodyFont": "arial",
+    "headingFont": "jakarta",
+    "bodyFont": "jakarta",
     "light": {
-      "accent": "#2261f6",
-      "background": "#ffffff",
+      "accent": "#087889",
+      "background": "#6d3737",
       "text": "#101c34"
     },
     "dark": {
-      "accent": "#62d9e9",
+      "accent": "#ffad70",
       "background": "#0c1424",
       "text": "#f1f5ff"
     }
@@ -47,12 +47,12 @@ window.portfolio = {
   ],
   "name": "Sahil Kumar Tiwari",
   "role": "Data Analyst",
-  "intro": "I’m a software developer and BCA student specializing in AI and data analytics at LNCT University. I use Python, SQL and Power BI to study customer behavior.",
+  "intro": "I’m a Data Analyst and BCA student specializing in AI and data analytics at LNCT University. I use Python, SQL and Power BI to study customer behaviour.",
   "status": "Open to opportunities",
   "location": "Bhopal, India",
   "portrait": "assets/profile.png",
   "resume": "assets/Sahil-Resume-2.pdf",
-  "email": "skilerworlds@gmail.com",
+  "email": "sahilkt345@gmail.com",
   "phone": "",
   "linkedin": "https://www.linkedin.com/in/sahil-tiwari-71760135a/",
   "github": "https://github.com/skiler-99",
@@ -86,6 +86,10 @@ window.portfolio = {
     {
       "name": "Streamlit",
       "details": "I built a seven-page app for exploring Olist orders, filtering records and downloading the results as CSV files."
+    },
+    {
+      "name": "Matplotlib",
+      "details": "For plot and chats in python analysis workflow"
     }
   ],
   "projects": [
