@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 236" role="img" aria-labelledby="title">
+  <title id="title">Python Arcade Classics illustration, retro arcade stick and buttons</title>
+  <defs>
+    <linearGradient id="bg" x2=".85" y2="1"><stop stop-color="#063340"/><stop offset="1" stop-color="#127776"/></linearGradient>
+    <radialGradient id="ball" cx=".34" cy=".22" r=".78"><stop stop-color="#ff9783"/><stop offset=".6" stop-color="#ff605f"/><stop offset="1" stop-color="#b92e53"/></radialGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.2" fill="#8fe6e4" opacity=".28"/>
+    </pattern>
+  </defs>
+  <rect width="420" height="236" fill="url(#bg)"/>
+  <rect width="420" height="236" fill="url(#dots)"/>
+  <g fill="none" stroke="#5ed7cb" stroke-width="3">
+    <path d="M63 61v16m-8-8h16M270 30v16m-8-8h16M358 84v16m-8-8h16M39 150v16m-8-8h16"/>
+    <path d="M230 72h23v17h28V71h29V54h18" stroke-width="9"/>
+  </g>
+  <g transform="rotate(-6 210 153)">
+    <rect x="80" y="137" width="260" height="69" rx="14" fill="#0a2439"/>
+    <path d="M115 110Q119 103 129 103H292Q302 103 305 110L339 148Q345 164 326 164H94Q75 164 81 148Z" fill="#c6f8ee"/>
+    <rect x="104" y="177" width="212" height="5" rx="2" fill="#2c918d"/>
+    <ellipse cx="153" cy="135" rx="33" ry="12" fill="#183453"/>
+    <path d="M153 135V70" stroke="#355c7b" stroke-width="17"/>
+    <path d="M149 135V70" stroke="#90d2e3" stroke-width="5"/>
+    <circle cx="153" cy="58" r="34" fill="url(#ball)"/>
+    <ellipse cx="140" cy="44" rx="7" ry="5" fill="#ffd1c7"/>
+    <g stroke="#153750" stroke-width="4"><ellipse cx="241" cy="136" rx="19" ry="12" fill="#ffc34e"/><ellipse cx="284" cy="126" rx="19" ry="12" fill="#ff6866"/></g>
+  </g>
+</svg>
