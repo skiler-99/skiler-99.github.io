@@ -32,9 +32,54 @@ const logos = {
   google:'<g fill="none" stroke-width="5.4"><path stroke="#4285f4" d="M16 16h12q0 6-5 10"/><path stroke="#34a853" d="M24 25.4A12 12 0 0 1 5 21"/><path stroke="#fbbc05" d="M5 21A12 12 0 0 1 5 11"/><path stroke="#ea4335" d="M5 11A12 12 0 0 1 24 7"/></g>',
   hackerrank:'<path fill="#1bad65" d="m16 0 14 8v16l-14 8-14-8V8z"/><path stroke="white" stroke-width="3.5" d="M11 8v16M21 8v16M11 16h10"/>'
 };
-function logo(name, fallback='code'){
-  const content=logos[name.toLowerCase()];
-  return content ? `<svg class="logo" viewBox="0 0 32 32" aria-hidden="true">${content}</svg>` : icon(fallback);
+// The editor and the published page use the same offline icon catalogue.
+const strokeMark=(color,paths)=>`<g fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${paths}</g>`;
+const letters=(label,color)=>`<rect x="1" y="1" width="30" height="30" rx="8" fill="${color}"/><text x="16" y="21" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-size="${label.length>2?11:15}" font-weight="bold">${label}</text>`;
+Object.assign(logos,{
+  streamlit:'<path fill="#ff4b4b" d="M1 9q-1-3 2-1l13 8 13-8q3-2 2 1l-5 15H6z"/><path fill="#ff8c45" d="M6 24 15 7q1-2 2 0l9 17z"/><path fill="#ffba6b" d="m6 24 10-8 10 8z"/>',
+  matplotlib:'<circle cx="16" cy="16" r="14" stroke="#397ba7" fill="#edf6fa"/>'+[12,9,7,11,5,8,6,11,7,9,12,8].map((r,i)=>`<path transform="rotate(${i*30} 16 16)" fill="${['#335fbc','#22a2ac','#ffc234','#e77230','#bf473c','#795dc5'][i%6]}" d="M16 16v-${r}l${r*.45} 1Z"/>`).join(''),
+  numpy:'<path fill="#4dabcf" d="M2 8 16 1l14 7-14 7z"/><path fill="#4e77bd" d="M2 10 15 17v14L2 23z"/><path fill="#28558c" d="M17 17 30 10v14l-13 7z"/><path stroke="white" fill="none" d="m9 4 14 7M23 4 9 11m0 2v15M2 16l13 7m6 5V17l6 5V12"/>',
+  cisco:strokeMark('#0788b9',[5,9,15,9,5,9,15,9,5].map((n,i)=>`<path d="M${2+i*3.5} ${10-n/2}v${n}"/>`).join(''))+'<text x="16" y="28" fill="#067ca6" font-size="9" font-family="Arial" text-anchor="middle" font-weight="bold">CISCO</text>',
+  samatrix:letters('S','#3545a1'),ibm:letters('IBM','#1459c6'),coursera:letters('C','#0056d2'),
+  udemy:letters('U','#7931bc'),linkedin:letters('in','#0a66c2'),aws:letters('aws','#23354a'),
+  oracle:letters('O','#c53527'),kaggle:letters('k','#067eb6'),r:letters('R','#3865b5'),
+  javascript:letters('JS','#997000'),html:letters('5','#df542c'),css:letters('CSS','#2565ae'),
+  github:`<g transform="scale(1.33)" color="#152038">${symbols.github}</g>`,
+  git:'<rect x="5" y="5" width="22" height="22" rx="3" fill="#e65031" transform="rotate(45 16 16)"/><path fill="none" stroke="#fff" stroke-width="2" d="M10 6l12 12m-6-6v11"/><g fill="#fff"><circle cx="16" cy="12" r="2.4"/><circle cx="16" cy="23" r="2.4"/><circle cx="22" cy="18" r="2.4"/></g>',
+  jupyter:'<path fill="#f17b24" d="M2 14Q15 -6 30 14Q16 5 2 14M2 18Q15 38 30 18Q16 27 2 18"/><g fill="#697587"><circle cx="24" cy="3" r="2.5"/><circle cx="6" cy="28" r="3"/></g>',
+  sheets:'<rect x="5" y="1" width="22" height="30" rx="3" fill="#159c61"/><path fill="none" stroke="#fff" stroke-width="1.5" d="M10 12h12v12H10zM10 16h12m-12 4h12M15 12v12"/>',
+  analytics:strokeMark('#2479c1','<path d="M4 3v25h25M9 21v-4m7 4V10m7 11V4"/>'),
+  cloud:strokeMark('#237ac3','<path d="M9 25a7 7 0 0 1-1-14 9 9 0 0 1 17 3 6 6 0 0 1-1 11z"/>'),
+  ai:strokeMark('#8550cb','<rect x="7" y="7" width="18" height="18" rx="4"/><path d="M12 3v4m8-4v4M3 12h4m-4 8h4M25 12h4m-4 8h4M12 25v4m8-4v4M13 13h6v6h-6z"/>'),
+  statistics:strokeMark('#128677','<path d="M2 26h28M3 23C11 23 10 6 16 6S21 23 29 23M16 12v11" />'),
+  code:strokeMark('#3862b4','<path d="M10 9 3 16l7 7m12-14 7 7-7 7M19 5l-6 22"/>'),
+  people:strokeMark('#be5b31','<circle cx="12" cy="11" r="5"/><path d="M3 27a9 9 0 0 1 18 0m-1-21a5 5 0 0 1 0 10m3 3q6 1 6 8"/>'),
+  medal:`<g transform="scale(1.33)" color="#99670e">${strokeMark('currentColor',symbols.medal)}</g>`
+});
+const iconNames={sql:'SQL',python:'Python',excel:'Excel','power bi':'Power BI',tableau:'Tableau',pandas:'Pandas',numpy:'NumPy',matplotlib:'Matplotlib',streamlit:'Streamlit',sheets:'Google Sheets',jupyter:'Jupyter',r:'R',javascript:'JavaScript',html:'HTML',css:'CSS',git:'Git',github:'GitHub',analytics:'Analytics',ai:'AI & ML',statistics:'Statistics',cloud:'Cloud',people:'Teamwork',code:'Code',medal:'Award',cisco:'Cisco',samatrix:'Samatrix',microsoft:'Microsoft',google:'Google',ibm:'IBM',coursera:'Coursera',hackerrank:'HackerRank',udemy:'Udemy',linkedin:'LinkedIn',aws:'AWS',kaggle:'Kaggle',oracle:'Oracle'};
+const normalName=value=>String(value||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const aliases=[
+  ['power bi',/\b(power bi|powerbi|dax|power query)\b/],['sheets',/\b(google sheets?|gsheets?)\b/],
+  ['sql',/\b(sql|mysql|postgres(?:ql)?|sqlite|mssql|nosql|mongodb|sqlserver|databases?|t sql)\b/],
+  ['excel',/\b(excel|xlsx|vba|spreadsheets?)\b/],['r',/^(r|r studio|rstudio|r programming|tidyverse)$/],
+  ['matplotlib',/\b(matplotlib|pyplot|seaborn|plotly)\b/],['ai',/\b(ai|ml|scikit learn|sklearn|machine learning|deep learning|tensorflow|pytorch|nlp|artificial intelligence)\b/],
+  ['analytics',/\b(dashboards?|analytics|data analysis|data visuali[sz]ation|reporting|looker|qlik)\b/],
+  ['statistics',/\b(stats|statistics|statistical|probability|regression|spss)\b/],
+  ['cloud',/\b(azure|cloud|gcp|snowflake|databricks)\b/],['people',/\b(teamwork|communication|leadership|presentation)\b/],
+  ['javascript',/\bjs\b/],['aws',/\bamazon web services\b/]
+];
+function iconKey(name,issuer=false,override=''){
+  if(Object.hasOwn(logos,override))return override;
+  const text=normalName(name);
+  if(Object.hasOwn(logos,text))return text;
+  const words=text.split(' ');
+  const match=words.find(word=>word.length>1 && Object.hasOwn(logos,word));
+  if(issuer)return match || (text.includes('amazon web services')?'aws':'medal');
+  return aliases.find(([,pattern])=>pattern.test(text))?.[0] || match || 'code';
+}
+function logo(name, fallback='code',override=''){
+  const key=iconKey(name,fallback==='medal',override);
+  return `<svg class="logo" data-mark="${key}" viewBox="0 0 32 32" aria-hidden="true">${logos[key]}</svg>`;
 }
 
 const charts = `

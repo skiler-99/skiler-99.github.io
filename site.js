@@ -9,6 +9,8 @@ const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const safePath=s=>/^(https?:\/\/|[^:\x00-\x1f]+$)/i.test(s) ? h(previewFiles?.get(s)||s) : '';
 const external=(url,text,cl='')=>`<a class="${cl}" href="${safePath(url)}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 const tools=project=>project.tools.split(',').map(s=>s.trim()).filter(Boolean);
+const mark=(item,issuer=false)=>`<span class="mark">${logo(issuer?item.issuer:item.name,issuer?'medal':'code',item.icon)}</span>`;
+const usesSkill=(item,skill)=>tools(item).some(t=>normalName(t)===normalName(skill.name));
 const tags=item=>`<span class="tags">${tools(item).map(t=>`<span>${h(t)}</span>`).join('')}</span>`;
 const cover=item=>item.image ? `<img src="${safePath(item.image)}" alt="">` : dashboard(item.cover);
 const badge='<span class="in-progress"><i></i>In progress</span>';
@@ -20,6 +22,7 @@ function renderPortfolio(data,files){
   const previousPortrait=p && (previewFiles?.get(p.portrait)||p.portrait);
   const previousVisual=$('.visual');
   const selected=$('.filters [aria-pressed="true"]')?.textContent;
+  const selectedIssuer=$('.issuer-filters [aria-pressed="true"]')?.dataset.issuer;
   const menuOpen=$('nav')?.classList.contains('open');
   const order=portfolioSections.visibleIds(data);
   const shown=id=>order.includes(id);
@@ -40,6 +43,7 @@ function renderPortfolio(data,files){
   const target=shown('projects')?'projects':shown('contact')?'contact':null;
   const primary=target?`<a class="btn blue" href="#${target}">${target==='projects'?'View Projects':'Contact Me'} ${icon(order.indexOf(target)<order.indexOf('home')?'up':'down')}</a>`:'';
   const filters=[...new Set(p.projects.flatMap(tools))].sort((a,b)=>p.skills.findIndex(s=>s.name===a)-p.skills.findIndex(s=>s.name===b));
+  const issuers=[...new Set(p.certifications.map(c=>c.issuer.trim()).filter(Boolean))];
   const socialIcons=socials.map(([key,name])=>external(p[key],icon(key==='otherSocial'?'link':key)+`<span class="sr-only">${name}</span>`)).join('');
   function timeline(id){
     return `<section id="${id}" class="timeline block">
@@ -64,7 +68,7 @@ function renderPortfolio(data,files){
       </div>
     </section>`,
     skills:`<section id="skills"><div class="wrap skills"><h2>Skills &amp; Tools</h2>
-      <div class="logos">${p.skills.map((s,i)=>`<button class="skill" data-show="skill" data-id="${i}" aria-label="${h(s.name)} skill details">${logo(s.name)}${h(s.name)}</button>`).join('')}</div>
+      <div class="logos">${p.skills.map((s,i)=>`<button class="skill" data-show="skill" data-id="${i}" aria-label="${h(s.name)} skill details">${mark(s)}<span>${h(s.name)}</span>${icon('upRight')}</button>`).join('')}</div>
     </div></section>`,
     projects:`<section id="projects" class="wrap block">
       <div class="section-top"><h2>Featured Projects</h2>
@@ -77,10 +81,17 @@ function renderPortfolio(data,files){
           <span class="description">${h(item.summary)}</span>${tags(item)}</span>
         </button>`).join('')}</div>
     </section>`,
-    certifications:`<section id="certifications" class="wrap block"><h2>Certifications</h2>
+    certifications:`<section id="certifications" class="wrap block">
+      <div class="section-top"><h2>Certifications</h2>
+      ${issuers.length>1?`<div class="issuer-filters" role="group" aria-label="Filter certificates by issuer">
+        <button data-issuer="" aria-pressed="true">All (${p.certifications.length})</button>
+        ${issuers.map(name=>`<button data-issuer="${h(name)}" aria-pressed="false">${h(name)}</button>`).join('')}
+      </div>`:''}</div>
       <div class="grid">${p.certifications.map((c,i)=>`<button class="cert" data-show="certificate" data-id="${i}">
-        <span class="issuer">${logo(c.issuer,'medal')}${h(c.issuer)}${icon('upRight')}</span>
-        <span class="item-title">${h(c.title)}</span>${c.date?`<small>Issued ${h(c.date)}</small>`:''}
+        <span class="issuer">${mark(c,true)}${h(c.issuer)}</span>
+        <span class="item-title">${h(c.title)}</span>
+        ${c.description?`<span class="description">${h(c.description)}</span>`:''}
+        <span class="cert-foot"><small>${c.date?`Issued ${h(c.date)}`:''}</small><span>View details ${icon('right')}</span></span>
       </button>`).join('')}</div></section>`,
     contact:`<section id="contact"><div class="wrap block">
       <h2>Let’s connect<span>.</span></h2>
@@ -119,6 +130,7 @@ function renderPortfolio(data,files){
   }
   if(menuOpen && nav.length)toggleMenu(true);
   if(selected && selected!=='All' && filters.includes(selected))filterProjects(selected);
+  if(selectedIssuer && issuers.includes(selectedIssuer))filterCertificates(selectedIssuer);
   if(dialog.open){
     const {kind,index}=dialog.dataset;
     const list={skill:p.skills,project:p.projects,certificate:p.certifications}[kind];
@@ -158,11 +170,12 @@ function show(kind,index,refresh=false){
       ${item.link?external(item.link,'Open project '+icon('upRight'),'btn blue'):''}`;
   } else if(kind==='skill'){
     const s=p.skills[index];
-    const linked=p.projects.map((item,i)=>tools(item).includes(s.name)?`<button class="related" data-show="project" data-id="${i}">${h(item.title)}${icon('right')}</button>`:'').join('');
-    body=`${logo(s.name)}<h2 id="detail-title">${h(s.name)}</h2><p>${h(s.details)}</p>${linked?'<h3>Projects</h3>'+linked:''}`;
+    const linked=p.projects.map((item,i)=>usesSkill(item,s)?`<button class="related" data-show="project" data-id="${i}">${h(item.title)}${icon('right')}</button>`:'').join('');
+    body=`${mark(s)}<h2 id="detail-title">${h(s.name)}</h2><p>${h(s.details)}</p>${linked?'<h3>Projects</h3>'+linked:''}`;
   } else if(kind==='certificate'){
     const c=p.certifications[index];
-    body=`${logo(c.issuer,'medal')}<h2 id="detail-title">${h(c.title)}</h2><strong>${[c.issuer,c.date].filter(Boolean).map(h).join(' · ')}</strong><p>${h(c.description)}</p>
+    const preview=/^assets\/[^/]+\.(png|jpe?g|webp)$/i.test(c.link)?`<img class="credential-preview" alt="${h(c.title)} certificate" src="${safePath(c.link)}">`:'';
+    body=`${mark(c,true)}<h2 id="detail-title">${h(c.title)}</h2><strong>${[c.issuer,c.date].filter(Boolean).map(h).join(' · ')}</strong><p>${h(c.description)}</p>${preview}
       ${c.link?external(c.link,'View credential '+icon('upRight'),'btn blue'):''}`;
   } else body=resume();
   dialog.classList.toggle('wide',kind==='resume');
@@ -191,6 +204,8 @@ document.addEventListener('click',e=>{
   }
   const filter=e.target.closest('.filters button');
   if(filter)filterProjects(filter.textContent);
+  const issuer=e.target.closest('.issuer-filters button');
+  if(issuer)filterCertificates(issuer.dataset.issuer);
   if(e.target.closest('#copy'))copyEmail();
   const trigger=e.target.closest('[data-show]');
   if(trigger)show(trigger.dataset.show,Number(trigger.dataset.id));
@@ -202,12 +217,49 @@ function filterProjects(selected){
   document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===selected));
   document.querySelectorAll('.project').forEach((card,i)=>card.hidden=selected!=='All' && !tools(p.projects[i]).includes(selected));
 }
+function filterCertificates(issuer){
+  document.querySelectorAll('.issuer-filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.issuer===issuer));
+  document.querySelectorAll('.cert').forEach((card,i)=>card.hidden=!!issuer && p.certifications[i].issuer.trim()!==issuer);
+}
+
+// One frame per paint, even on a high refresh-rate mouse. Touch keeps the static layout.
+const pointerMotion=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+let hovered=null,pointerFrame=0;
+function resetPointer(){
+  cancelAnimationFrame(pointerFrame);
+  if(!hovered)return;
+  for(const prop of ['--px','--py','--dx','--dy'])hovered.style.removeProperty(prop);
+  hovered=null;
+}
+document.addEventListener('pointermove',event=>{
+  if(!pointerMotion.matches || event.pointerType==='touch')return;
+  const target=event.target.closest('.skill,.project,.cert,#home');
+  if(hovered!==target)resetPointer();
+  if(!target)return;
+  hovered=target;
+  cancelAnimationFrame(pointerFrame);
+  pointerFrame=requestAnimationFrame(()=>{
+    const r=target.getBoundingClientRect();
+    const x=(event.clientX-r.left)/r.width,y=(event.clientY-r.top)/r.height;
+    target.style.setProperty('--px',x*100+'%');
+    target.style.setProperty('--py',y*100+'%');
+    if(target.id==='home'){
+      target.style.setProperty('--dx',(x-.5)*24+'px');
+      target.style.setProperty('--dy',(y-.5)*20+'px');
+    }
+  });
+},{passive:true});
+document.documentElement.addEventListener('pointerleave',resetPointer);
+window.addEventListener('blur',resetPointer);
+pointerMotion.addEventListener('change',resetPointer);
 function activeSection(){
   if(!p)return;
   const threshold=$('header').offsetHeight+40;
   const sections=[...document.querySelectorAll('main section')];
   const section=sections.findLast(s=>s.getBoundingClientRect().top<=threshold);
   const atBottom=scrollY>0 && scrollY+innerHeight>=document.documentElement.scrollHeight-2;
+  const range=document.documentElement.scrollHeight-innerHeight;
+  $('#site').style.setProperty('--progress',range>0?Math.min(1,Math.max(0,scrollY/range)):0);
   const linked=sections.find(s=>location.hash==='#'+s.id && s.getBoundingClientRect().top>=threshold-42);
   const id=linked?.id || (atBottom?sections.at(-1):section)?.id;
   document.querySelectorAll('nav a').forEach(a=>{
