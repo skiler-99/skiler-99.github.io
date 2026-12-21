@@ -9,7 +9,10 @@ const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const safePath=s=>/^(https?:\/\/|[^:\x00-\x1f]+$)/i.test(s) ? h(previewFiles?.get(s)||s) : '';
 const external=(url,text,cl='')=>`<a class="${cl}" href="${safePath(url)}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 const tools=project=>project.tools.split(',').map(s=>s.trim()).filter(Boolean);
-const mark=(item,issuer=false)=>`<span class="mark">${logo(issuer?item.issuer:item.name,issuer?'medal':'code',item.icon)}</span>`;
+const badgeFile=cert=>/^assets\/[\w.-]+\.(png|jpe?g|webp)$/i.test(cert.badge)?cert.badge:'';
+const mark=(item,issuer=false)=>issuer&&badgeFile(item)
+  ? `<span class="mark badge-mark"><img src="${safePath(item.badge)}" alt="" loading="lazy"></span>`
+  : `<span class="mark">${logo(issuer?item.issuer:item.name,issuer?'medal':'code',item.icon)}</span>`;
 const usesSkill=(item,skill)=>tools(item).some(t=>normalName(t)===normalName(skill.name));
 const tags=item=>`<span class="tags">${tools(item).map(t=>`<span>${h(t)}</span>`).join('')}</span>`;
 const cover=item=>item.image ? `<img src="${safePath(item.image)}" alt="">` : dashboard(item.cover);
@@ -174,8 +177,8 @@ function show(kind,index,refresh=false){
     body=`${mark(s)}<h2 id="detail-title">${h(s.name)}</h2><p>${h(s.details)}</p>${linked?'<h3>Projects</h3>'+linked:''}`;
   } else if(kind==='certificate'){
     const c=p.certifications[index];
-    const preview=/^assets\/[^/]+\.(png|jpe?g|webp)$/i.test(c.link)?`<img class="credential-preview" alt="${h(c.title)} certificate" src="${safePath(c.link)}">`:'';
-    body=`${mark(c,true)}<h2 id="detail-title">${h(c.title)}</h2><strong>${[c.issuer,c.date].filter(Boolean).map(h).join(' · ')}</strong><p>${h(c.description)}</p>${preview}
+    const preview=badgeFile(c)?`<img class="credential-preview" alt="${h(c.title)} badge" src="${safePath(c.badge)}">`:/^assets\/[^/]+\.(png|jpe?g|webp)$/i.test(c.link)?`<img class="credential-preview" alt="${h(c.title)} certificate" src="${safePath(c.link)}">`:'';
+    body=`${badgeFile(c)?'':mark(c,true)}<h2 id="detail-title">${h(c.title)}</h2><strong>${[c.issuer,c.date].filter(Boolean).map(h).join(' · ')}</strong><p>${h(c.description)}</p>${preview}
       ${c.link?external(c.link,'View credential '+icon('upRight'),'btn blue'):''}`;
   } else body=resume();
   dialog.classList.toggle('wide',kind==='resume');
