@@ -156,6 +156,16 @@ function resume(){
     ${p.certifications.length?'<h3>Certifications</h3>'+p.certifications.map(c=>`<p>${h(c.title)} · ${[c.issuer,c.date].filter(Boolean).map(h).join(' · ')}</p>`).join(''):''}
     <button id="print" class="btn blue">Print / Save PDF</button></div>`;
 }
+function projectActions(item){
+  if(!/^https?:\/\//i.test(item.downloadUrl||'')){
+    return item.link?external(item.link,'Open project '+icon('upRight'),'btn blue'):'';
+  }
+  const label=/^https?:\/\/github\.com\//i.test(item.link||'')?icon('github')+' GitHub':'Open project '+icon('upRight');
+  const link=item.link?external(item.link,label,'btn outline'):'';
+  const download='<a class="btn blue" href="'+safePath(item.downloadUrl)+'" download>'+icon('download')+' Download '+h(item.title)+'</a>';
+  return '<div class="project-actions">'+link+download+'</div>';
+}
+
 function show(kind,index,refresh=false){
   const offset=dialog.scrollTop;
   dialog.dataset.kind=kind;
@@ -167,10 +177,10 @@ function show(kind,index,refresh=false){
     const gallery=shots.length?`<div class="screenshots">${shots.map((src,i)=>
       external(src,`<img src="${safePath(src)}" alt="Open screenshot ${i+1} of ${shots.length} in full size">${icon('upRight')}`)).join('')}</div>`:'';
     body=`<div class="cover">${cover(item)}${item.current?badge:''}</div>${gallery}
-      <h2 id="detail-title">${h(item.title)}</h2>${tags(item)}<p>${h(item.summary)}</p>
+      <h2 id="detail-title">${h(item.title)}${item.releaseVersion?' <span class="release-version">'+h(item.releaseVersion)+'</span>':''}</h2>${tags(item)}<p>${h(item.summary)}</p>
       ${item.method?'<h3>Approach</h3><p>'+h(item.method)+'</p>':''}
       ${item.result?`<h3>${item.current?'Next steps':'Findings'}</h3><p>${h(item.result)}</p>`:''}
-      ${item.link?external(item.link,'Open project '+icon('upRight'),'btn blue'):''}`;
+      ${projectActions(item)}`;
   } else if(kind==='skill'){
     const s=p.skills[index];
     const linked=p.projects.map((item,i)=>usesSkill(item,s)?`<button class="related" data-show="project" data-id="${i}">${h(item.title)}${icon('right')}</button>`:'').join('');
