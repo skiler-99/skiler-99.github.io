@@ -10,7 +10,7 @@ window.portfolio = {
       "text": "#101c34"
     },
     "dark": {
-      "accent": "#ffad70",
+      "accent": "#b89aff",
       "background": "#0c1424",
       "text": "#f1f5ff"
     }
@@ -159,44 +159,44 @@ window.portfolio = {
   ],
   "certifications": [
     {
+      "link": "https://verify.netcredential.com/roy8FE2Sp5",
+      "badge": "assets/image-2671a9cd-9a73-4cc1-8d17-fa13dc4df2f7.png",
       "title": "Generative AI Internship",
       "issuer": "Samatrix Consulting Pvt. Ltd.",
       "date": "5 Oct 2026",
-      "description": "Internship certificate for my work on document search and question answering.",
-      "link": "https://verify.netcredential.com/roy8FE2Sp5",
-      "badge": "assets/image-2671a9cd-9a73-4cc1-8d17-fa13dc4df2f7.png"
+      "description": "Internship certificate for my work on document search and question answering."
     },
     {
+      "link": "https://www.credly.com/badges/b7e73b77-e2fc-4650-a383-e77079358625/public_url",
+      "badge": "assets/image-23c21761-595d-4df5-b5ba-36951717276c.png",
       "title": "Find Insights with AI",
       "issuer": "Cisco",
       "date": "16 Jun 2026",
-      "description": "Applied thematic analysis to customer reviews to identify recurring feedback.",
-      "link": "https://www.credly.com/badges/b7e73b77-e2fc-4650-a383-e77079358625/public_url",
-      "badge": "assets/image-23c21761-595d-4df5-b5ba-36951717276c.png"
+      "description": "Applied thematic analysis to customer reviews to identify recurring feedback."
     },
     {
+      "link": "https://verify.netcredential.com/roy87vKyIC",
+      "badge": "assets/image-05a4dee6-40f8-45ca-be6c-7ddbecced822.png",
       "title": "Data Analysis using Python",
       "issuer": "Samatrix Consulting Pvt. Ltd.",
       "date": "31 Dec 2025",
-      "description": "Completed training in preparing and analyzing datasets with Python.",
-      "link": "https://verify.netcredential.com/roy87vKyIC",
-      "badge": "assets/image-05a4dee6-40f8-45ca-be6c-7ddbecced822.png"
+      "description": "Completed training in preparing and analyzing datasets with Python."
     },
     {
+      "link": "https://verify.netcredential.com/roy8y9l4wQ",
+      "badge": "assets/image-b9cf6fee-04ca-4cb8-9b18-78faa8d26d8e.png",
       "title": "Foundation to AI Data Analytics",
       "issuer": "Samatrix Consulting Pvt. Ltd.",
       "date": "31 Dec 2025",
-      "description": "Completed foundational training in artificial intelligence and data analytics.",
-      "link": "https://verify.netcredential.com/roy8y9l4wQ",
-      "badge": "assets/image-b9cf6fee-04ca-4cb8-9b18-78faa8d26d8e.png"
+      "description": "Completed foundational training in artificial intelligence and data analytics."
     },
     {
+      "link": "https://www.credly.com/badges/9960a210-891d-4986-bc00-4f141f4116a6/public_url",
+      "badge": "assets/image-4ab56b13-0f25-4b1f-86ed-5368057b39bf.png",
       "title": "Introduction to Modern AI",
       "issuer": "Cisco",
       "date": "16 Jun 2026",
-      "description": "Studied the foundations of modern AI and its practical applications.",
-      "link": "https://www.credly.com/badges/9960a210-891d-4986-bc00-4f141f4116a6/public_url",
-      "badge": "assets/image-4ab56b13-0f25-4b1f-86ed-5368057b39bf.png"
+      "description": "Studied the foundations of modern AI and its practical applications."
     }
   ]
 };
