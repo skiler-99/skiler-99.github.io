@@ -117,8 +117,8 @@ window.portfolio = {
       "cover": "Sales",
       "image": "assets/portfolio-studio-editor.png",
       "link": "https://github.com/skiler-99/Portfolio-Studio",
-      "downloadUrl": "https://github.com/skiler-99/Portfolio-Studio/releases/download/v1.0.0/Portfolio-Studio-v1.0.0.zip",
-      "releaseVersion": "v1.0.0",
+      "downloadUrl": "https://github.com/skiler-99/Portfolio-Studio/releases/download/v1.0.1/Portfolio-Studio-v1.0.1.zip",
+      "releaseVersion": "v1.0.1",
       "screenshots": [
         "assets/portfolio-studio-github.png"
       ]
