@@ -18,6 +18,8 @@ const tags=item=>`<span class="tags">${tools(item).map(t=>`<span>${h(t)}</span>`
 const cover=item=>item.image ? `<img src="${safePath(item.image)}" alt="">` : dashboard(item.cover);
 const badge='<span class="in-progress"><i></i>In progress</span>';
 const dialog=$('#detail');
+// An older cached HTML page may not include releases.js yet.
+const releases=typeof studioRelease==='undefined' ? null : studioRelease;
 
 // The editor supplies its unsaved profile and temporary file URLs to this same renderer.
 function renderPortfolio(data,files){
@@ -36,6 +38,7 @@ function renderPortfolio(data,files){
   }
   if(!shown('contact'))p.email=p.phone=p.location='';
   previewFiles=files;
+  if(releases && p.projects.some(releases.matches))releases.refresh();
   const socialName=/^https?:\/\/(www\.)?youtube\.com\//i.test(p.otherSocial)?'YouTube':'Social profile';
   socials=shown('contact')?[['linkedin','LinkedIn'],['github','GitHub'],['otherSocial',socialName]].filter(([key])=>p[key]):[];
   const emailLink='mailto:'+h(p.email);
@@ -156,6 +159,29 @@ function resume(){
     ${p.certifications.length?'<h3>Certifications</h3>'+p.certifications.map(c=>`<p>${h(c.title)} · ${[c.issuer,c.date].filter(Boolean).map(h).join(' · ')}</p>`).join(''):''}
     <button id="print" class="btn blue">Print / Save PDF</button></div>`;
 }
+// A slow response must never change a different project or reset dialog focus.
+function openStudioProject(){
+  return releases && dialog.open && dialog.dataset.kind==='project' &&
+    releases.matches(p.projects[dialog.dataset.index]);
+}
+async function syncStudioRelease(){
+  if(document.hidden || !openStudioProject())return;
+  await releases.refresh();
+  if(!openStudioProject() || !releases.current)return;
+  const version=dialog.querySelector('.release-version');
+  const download=dialog.querySelector('.project-actions a[download]');
+  if(!version || !download){
+    // The user may have removed the optional fallback fields.
+    show('project',Number(dialog.dataset.index),true);
+    return;
+  }
+  version.textContent=releases.current.releaseVersion;
+  download.href=releases.current.downloadUrl;
+}
+document.addEventListener('visibilitychange',syncStudioRelease);
+window.addEventListener('online',syncStudioRelease);
+if(releases)setInterval(syncStudioRelease,releases.interval);
+
 function projectActions(item){
   if(!/^https?:\/\//i.test(item.downloadUrl||'')){
     return item.link?external(item.link,'Open project '+icon('upRight'),'btn blue'):'';
@@ -172,7 +198,9 @@ function show(kind,index,refresh=false){
   dialog.dataset.index=index;
   let body='';
   if(kind==='project'){
-    const item=p.projects[index];
+    const project=p.projects[index];
+    const item=releases?.matches(project) && releases.current
+      ? {...project,...releases.current} : project;
     const shots=[item.image,...(item.screenshots||[])].filter(Boolean);
     const gallery=shots.length?`<div class="screenshots">${shots.map((src,i)=>
       external(src,`<img src="${safePath(src)}" alt="Open screenshot ${i+1} of ${shots.length} in full size">${icon('upRight')}`)).join('')}</div>`:'';
@@ -196,6 +224,7 @@ function show(kind,index,refresh=false){
   if(!dialog.open) dialog.showModal();
   if(!refresh)$('.close').focus({preventScroll:true});
   dialog.scrollTop=refresh?offset:0;
+  if(openStudioProject())syncStudioRelease();
 }
 dialog.addEventListener('click',e=>{
   if(e.target.closest('.close'))return dialog.close();
