@@ -108,6 +108,20 @@ window.portfolio = {
       ]
     },
     {
+      "title": "Portfolio Studio",
+      "tools": "JavaScript, Node.js, HTML, CSS, Git",
+      "summary": "I built a visual editor that lets people create a portfolio, preview it on desktop and mobile, and publish it to GitHub Pages.",
+      "method": "I used JavaScript to update the live preview as users rearrange sections, change themes and crop photos. A local Node.js server saves drafts and exports a complete website for any static host. For GitHub Pages, users can review changed files before Git pushes them to their chosen branch.",
+      "result": "",
+      "current": false,
+      "cover": "Sales",
+      "image": "assets/portfolio-studio-editor.png",
+      "link": "https://github.com/skiler-99/Portfolio-Studio",
+      "screenshots": [
+        "assets/portfolio-studio-github.png"
+      ]
+    },
+    {
       "title": "Python Arcade Classics",
       "tools": "Python, Pygame",
       "summary": "I built arcade games in Python to experiment with movement, collisions and scoring.",
