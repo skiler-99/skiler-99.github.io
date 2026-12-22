@@ -111,18 +111,18 @@ window.portfolio = {
       "title": "Portfolio Studio",
       "tools": "JavaScript, Node.js, C#, WebView2, HTML, CSS, Git",
       "summary": "Build a portfolio in a Windows app or your browser. Preview it on desktop and mobile, then publish to GitHub Pages or export a static site.",
-      "method": "I built a visual editor for arranging sections, cropping photos and adding project screenshots. The Windows app starts its own local server and stops it when you close the window. The ZIP runs with Node.js on Windows, macOS and Linux.",
+      "method": "I built a visual editor for arranging sections, cropping photos and publishing to GitHub Pages. Each featured project can follow its latest GitHub release and offer separate Windows and ZIP downloads.",
       "result": "",
       "current": false,
       "cover": "Sales",
-      "image": "assets/portfolio-studio-v1.0.3.png",
+      "image": "assets/portfolio-studio-cover.png",
       "link": "https://github.com/skiler-99/Portfolio-Studio",
       "screenshots": [
         "assets/portfolio-studio-desktop.png",
         "assets/portfolio-studio-github.png"
       ],
       "autoRelease": true,
-      "releaseSnapshot": "{\"repo\":\"skiler-99/portfolio-studio\",\"tag\":\"v1.0.3\",\"file\":\"Portfolio-Studio-v1.0.3.zip\",\"exe\":\"Portfolio-Studio-v1.0.3-Windows-x64.exe\",\"zipBytes\":3716391,\"exeBytes\":38134272}"
+      "releaseSnapshot": "{\"repo\":\"skiler-99/portfolio-studio\",\"tag\":\"v1.0.4\",\"file\":\"Portfolio-Studio-v1.0.4.zip\",\"exe\":\"Portfolio-Studio-v1.0.4-Windows-x64.exe\",\"zipBytes\":3682398,\"exeBytes\":38135808}"
     },
     {
       "title": "Python Arcade Classics",

@@ -22,9 +22,9 @@ For my [Olist E-Commerce Analytics project](https://github.com/skiler-99/Ecommer
 
 I built a visual portfolio editor with JavaScript, Node.js, C# and WebView2. The Windows EXE opens in its own window. The browser ZIP runs on Windows, macOS and Linux. Both editions let you preview your portfolio, publish to GitHub Pages or export a static website.
 
-[![Portfolio Studio v1.0.3 desktop app and browser editor](assets/portfolio-studio-v1.0.3.png)](https://github.com/skiler-99/Portfolio-Studio/releases/latest)
+[![Portfolio Studio desktop app and browser editor](assets/portfolio-studio-cover.png)](https://github.com/skiler-99/Portfolio-Studio/releases/latest)
 
-Open **Portfolio Studio** under Featured Projects to see the current stable version, release notes, file sizes and separate EXE and ZIP downloads. The cover shows the v1.0.3 launch. The buttons follow future stable releases automatically.
+Open **Portfolio Studio** under Featured Projects to see the current stable version, release notes, file sizes and separate EXE and ZIP downloads. The buttons follow future stable releases automatically. If Windows displays **Windows protected your PC**, [check the download](https://github.com/skiler-99/Portfolio-Studio/blob/main/docs/USER-MANUAL.md#windows-protected-your-pc) before opening it.
 
 ## Other projects
 
