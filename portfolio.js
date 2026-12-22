@@ -109,19 +109,20 @@ window.portfolio = {
     },
     {
       "title": "Portfolio Studio",
-      "tools": "JavaScript, Node.js, HTML, CSS, Git",
-      "summary": "I built a visual editor that lets people create a portfolio, preview it on desktop and mobile, and publish it to GitHub Pages.",
-      "method": "I used JavaScript to update the live preview as users rearrange sections, change themes and crop photos. A local Node.js server saves drafts and exports a complete website for any static host. For GitHub Pages, users can review changed files before Git pushes them to their chosen branch.",
+      "tools": "JavaScript, Node.js, C#, WebView2, HTML, CSS, Git",
+      "summary": "Build a portfolio in a Windows app or your browser. Preview it on desktop and mobile, then publish to GitHub Pages or export a static site.",
+      "method": "I built a visual editor for arranging sections, cropping photos and adding project screenshots. The Windows app starts its own local server and stops it when you close the window. The ZIP runs with Node.js on Windows, macOS and Linux.",
       "result": "",
       "current": false,
       "cover": "Sales",
-      "image": "assets/portfolio-studio-editor.png",
+      "image": "assets/portfolio-studio-v1.0.3.png",
       "link": "https://github.com/skiler-99/Portfolio-Studio",
-      "downloadUrl": "https://github.com/skiler-99/Portfolio-Studio/releases/download/v1.0.1/Portfolio-Studio-v1.0.1.zip",
-      "releaseVersion": "v1.0.1",
       "screenshots": [
+        "assets/portfolio-studio-desktop.png",
         "assets/portfolio-studio-github.png"
-      ]
+      ],
+      "autoRelease": true,
+      "releaseSnapshot": "{\"repo\":\"skiler-99/portfolio-studio\",\"tag\":\"v1.0.3\",\"file\":\"Portfolio-Studio-v1.0.3.zip\",\"exe\":\"Portfolio-Studio-v1.0.3-Windows-x64.exe\",\"zipBytes\":3716391,\"exeBytes\":38134272}"
     },
     {
       "title": "Python Arcade Classics",

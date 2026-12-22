@@ -1,69 +1,136 @@
-// Public metadata only. Keep the version and download together, even when offline.
-const studioRelease = (() => {
-  const slug = 'skiler-99/Portfolio-Studio';
-  const repo = 'https://github.com/' + slug;
-  const endpoint = 'https://api.github.com/repos/' + slug + '/releases/latest';
-  const key = 'portfolio:latest:' + slug;
+// Shared by the editor, the server validator and standalone exported sites.
+const portfolioReleases = (() => {
   const interval = 5 * 60 * 1000;
+  const entries = new Map();
 
-  function matches(item) {
-    return typeof item?.link === 'string' &&
-      item.link.replace(/\/$/, '').toLowerCase() === repo.toLowerCase();
+  function repository(link) {
+    if (typeof link !== 'string') return null;
+    const match = /^https:\/\/github\.com\/([a-z0-9][a-z0-9-]{0,38})\/([a-z0-9_.-]{1,104})\/?$/i.exec(link.trim());
+    if (!match) return null;
+    const name = match[2].replace(/\.git$/i, '');
+    if (!name || name.length > 100 || /^\.+$/.test(name)) return null;
+    return match[1] + '/' + name;
   }
 
-  // Rebuild URLs from the known repository, including when using stored data.
-  function resolve(tag, file) {
-    if (typeof tag !== 'string' || !/^[\w-][\w.+-]{0,99}$/.test(tag) || tag.includes('..')) return null;
-    const ref = encodeURIComponent(tag);
-    if (file === null) return {releaseVersion:tag, downloadUrl:repo+'/archive/refs/tags/'+ref+'.zip'};
-    if (typeof file !== 'string' || !/^[\w-][\w.+-]*\.zip$/i.test(file)) return null;
-    return {releaseVersion:tag, downloadUrl:repo+'/releases/download/'+ref+'/'+encodeURIComponent(file)};
+  // Store only validated filenames. Never read a download URL from a project or cache.
+  function resolve(slug, record) {
+    const {tag,file,exe=null} = record || {};
+    if (typeof tag !== 'string' || tag.length > 160 ||
+        !/^[\w.-][\w.+/-]*$/.test(tag) || tag.split('/').some(s => !s || /^\.+$/.test(s))) return null;
+    if (file !== null && (typeof file !== 'string' || !/^[\w.-][\w.+-]*\.zip$/i.test(file))) return null;
+    if (exe !== null && (typeof exe !== 'string' || !/^[\w.-][\w.+-]*\.exe$/i.test(exe))) return null;
+    const base = 'https://github.com/' + slug;
+    const ref = tag.split('/').map(encodeURIComponent).join('/');
+    const download = name => base+'/releases/download/'+encodeURIComponent(tag)+'/'+encodeURIComponent(name);
+    const size = n => Number.isSafeInteger(n) && n>0 ? n : 0;
+    return {
+      tag, source:file===null, notes:base+'/releases/tag/'+ref,
+      url:file ? download(file) : base+'/archive/refs/tags/'+ref+'.zip',
+      windows:exe ? download(exe) : null,
+      zipBytes:file ? size(record.zipBytes) : 0, exeBytes:exe ? size(record.exeBytes) : 0,
+      x64:!!exe && /(?:^|[-_.])(?:x64|amd64|x86_64)(?:[-_.]|$)/i.test(exe)
+    };
   }
 
-  function select(data) {
+  function select(slug, data) {
     if (data?.draft !== false || data.prerelease !== false || !Array.isArray(data.assets)) return null;
     const tag = data.tag_name;
-    if (!resolve(tag, null)) return null;
-    const zips = data.assets.filter(asset => asset?.state === 'uploaded' && asset.size > 0 &&
-      typeof asset.name === 'string' && /\.zip$/i.test(asset.name));
-    const named = zips.find(asset => asset.name.toLowerCase() === ('Portfolio-Studio-'+tag+'.zip').toLowerCase());
-    const asset = named || (zips.length === 1 ? zips[0] : null);
-    // Without a unique package, GitHub still provides the source ZIP for this tag.
-    if (!asset) return {tag, file:null};
-    const release = resolve(tag, asset.name);
-    if (!release || asset.browser_download_url !== release.downloadUrl) return null;
-    return {tag, file:asset.name};
+    if (!resolve(slug,{tag,file:null})) return null;
+    const uploaded = data.assets.filter(a => a?.state==='uploaded' && Number.isSafeInteger(a.size)
+      && a.size>0 && typeof a.name==='string');
+    const name = slug.split('/')[1].toLowerCase();
+    const stems = [name+'-'+tag.toLowerCase(),name+'-'+tag.replace(/^v/i,'').toLowerCase(),name];
+    function pick(ext, suffixes) {
+      const eligible = uploaded.filter(a => a.name.toLowerCase().endsWith(ext));
+      for (const suffix of suffixes) {
+        for (const stem of stems) {
+          const match = eligible.find(a => a.name.toLowerCase()===stem+suffix+ext);
+          if (match) return match;
+        }
+      }
+      return eligible.length===1 ? eligible[0] : null;
+    }
+    const zip = pick('.zip',['']);
+    const exe = pick('.exe',['-windows-x64','-win-x64','-x64','-windows','']);
+    const record = {tag,file:zip?.name??null,exe:exe?.name??null,
+      zipBytes:zip?.size||0,exeBytes:exe?.size||0};
+    const safe = resolve(slug,record);
+    if (!safe) return null;
+    for (const [asset,url] of [[zip,safe.url],[exe,safe.windows]]) {
+      if (!asset) continue;
+      try {
+        const actual = new URL(asset.browser_download_url);
+        const expected = new URL(url);
+        if (actual.origin!==expected.origin || actual.username || actual.password ||
+            actual.search || actual.hash ||
+            decodeURIComponent(actual.pathname).toLowerCase()!==decodeURIComponent(expected.pathname).toLowerCase()) return null;
+      } catch { return null; }
+    }
+    return record;
   }
 
-  let current = null, pending = null, nextCheck = 0;
-  try {
-    const saved = JSON.parse(localStorage.getItem(key));
-    if (saved) current = resolve(saved.tag, saved.file);
-  } catch { /* Private browsing may block storage. */ }
+  function formatSize(bytes) {
+    if (!bytes) return '';
+    return bytes>=1000000 ? (bytes/1000000).toFixed(1)+' MB' : Math.ceil(bytes/1000)+' KB';
+  }
 
-  async function check() {
+  function fallback(slug, value) {
+    if (!value || !slug) return null;
+    try {
+      const record=JSON.parse(value);
+      return record.repo===slug.toLowerCase() ? resolve(slug,record) : null;
+    } catch { return null; }
+  }
+
+  function entry(slug) {
+    const key = 'portfolio-studio:downloads:' + slug.toLowerCase();
+    if (!entries.has(key)) {
+      let release = null;
+      try { release = resolve(slug, JSON.parse(localStorage.getItem(key))); } catch {}
+      entries.set(key,{key,release,record:null,until:0,pending:null,error:''});
+    }
+    return entries.get(key);
+  }
+
+  async function check(slug, state) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 6000);
     try {
-      const response = await fetch(endpoint, {
-        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer', cache:'no-cache'
+      const response = await fetch('https://api.github.com/repos/'+slug+'/releases/latest',{
+        credentials:'omit',referrerPolicy:'no-referrer',cache:'no-cache',signal:controller.signal
       });
-      if (!response.ok) return;
-      const release = select(await response.json());
-      if (!release) return;
-      current = resolve(release.tag, release.file);
-      try { localStorage.setItem(key, JSON.stringify(release)); } catch { /* Keep the in-memory copy. */ }
-    } catch { /* Keep the previous release or the saved project defaults. */ }
-    finally { clearTimeout(timeout); }
+      if (response.status === 404) {
+        state.error = 'No public stable release found. Check the repository or publish a release.';
+        return;
+      }
+      if (!response.ok) throw new Error();
+      const record = select(slug, await response.json());
+      if (!record) throw new Error();
+      state.record = record;
+      state.release = resolve(slug,record);
+      state.error = '';
+      try { localStorage.setItem(state.key, JSON.stringify(record)); } catch {}
+    } catch {
+      state.error = 'GitHub is unavailable or limiting requests. Try again later.';
+    } finally {
+      clearTimeout(timeout);
+    }
   }
 
-  function refresh() {
-    if (pending) return pending;
-    if (Date.now() < nextCheck) return Promise.resolve();
-    nextCheck = Date.now() + interval;
-    pending = check().finally(() => { pending = null; });
-    return pending;
+  async function refresh(slug, force=false) {
+    if (!slug || repository('https://github.com/'+slug) !== slug) return null;
+    const state = entry(slug);
+    if (!state.pending && (force || Date.now() >= state.until)) {
+      state.until = Date.now() + interval;
+      state.pending = check(slug,state).finally(() => { state.pending=null; });
+    }
+    await state.pending;
+    return {release:state.release, error:state.error};
   }
-  return {matches, refresh, interval, get current(){return current;}};
+  function snapshot(slug) {
+    const record=entry(slug).record;
+    return record ? JSON.stringify({repo:slug.toLowerCase(),...record}) : '';
+  }
+  return {supportsWindowsDownloads:true, repository, refresh, current:slug=>entry(slug).release, interval, snapshot, fallback, formatSize};
 })();
-if (typeof module !== 'undefined') module.exports = studioRelease;
+if (typeof module !== 'undefined') module.exports = portfolioReleases;
