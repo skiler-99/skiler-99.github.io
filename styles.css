@@ -329,3 +329,6 @@ dialog .btn{margin-top:20px}
 @media(max-width:480px){.release-files .btn{flex-basis:100%}}
 
 @media(max-width:480px){.screenshots a{width:min(90px,calc((100% - 20px)/3));height:auto;aspect-ratio:3/2}}
+
+.repo-stars{display:inline-flex;align-items:center;gap:5px;position:absolute;bottom:12px;left:12px;padding:5px 10px;border:1px solid #ffffff30;border-radius:20px;color:#fff;background:#10192ef0;box-shadow:0 2px 8px #101c3420;font:700 13px/1.35 var(--body-font,system-ui);font-variant-numeric:tabular-nums}
+.repo-stars svg{width:15px;height:15px;fill:#ffce54}
