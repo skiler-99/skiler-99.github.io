@@ -51,7 +51,7 @@ window.portfolio = {
   "status": "Open to opportunities",
   "location": "Bhopal, India",
   "portrait": "assets/sahil-profile-transparent.png",
-  "resume": "assets/f6764ab7-2f2d-4da3-9f28-c427f2c8c9af-Sahil-Resume-2.pdf",
+  "resume": "assets/resume-533d1fc4-bbcb-46a7-91a8-4941a667f648.pdf",
   "email": "sahilkt345@gmail.com",
   "phone": "",
   "linkedin": "https://www.linkedin.com/in/sahil-tiwari-71760135a/",
