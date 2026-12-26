@@ -15,9 +15,35 @@ const mark=(item,issuer=false)=>issuer&&badgeFile(item)
   : `<span class="mark">${logo(issuer?item.issuer:item.name,issuer?'medal':'code',item.icon)}</span>`;
 const usesSkill=(item,skill)=>tools(item).some(t=>normalName(t)===normalName(skill.name));
 const tags=item=>`<span class="tags">${tools(item).map(t=>`<span>${h(t)}</span>`).join('')}</span>`;
-const cover=item=>item.image ? `<img src="${safePath(item.image)}" alt="">` : dashboard(item.cover);
+const cover=item=>item.image ? `<img class="${item.autoRelease?'release-cover':''}" src="${safePath(item.image)}" alt="">` : dashboard(item.cover);
 const badge='<span class="in-progress"><i></i>In progress</span>';
 const dialog=$('#detail');
+
+
+let starTimer;
+function updateCardStars(){
+  clearTimeout(starTimer);
+  if(typeof portfolioStars==='undefined')return;
+  // Wait for typing to pause in the editor before checking a repository.
+  starTimer=setTimeout(()=>{
+    document.querySelectorAll('.project[data-id]').forEach(async card=>{
+      const slug=portfolioReleases.repository(p.projects[card.dataset.id]?.link);
+      if(!slug)return;
+      const count=await portfolioStars.count(slug);
+      if(count===null||!card.isConnected||card.querySelector('.repo-stars'))return;
+      const tag=document.createElement('span');
+      tag.className='repo-stars';
+      tag.title=count.toLocaleString()+' GitHub star'+(count===1?'':'s');
+      tag.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3 6.4 7 1-5 5 .99 7L12 18l-6.1 3.4 1.1-7-5-5 7-1Z"/></svg>';
+      tag.append(count.toLocaleString());
+      const label=document.createElement('span');
+      label.className='sr-only';
+      label.textContent=count===1?' GitHub star':' GitHub stars';
+      tag.append(label);
+      card.querySelector('.cover').append(tag);
+    });
+  },previewMode?650:0);
+}
 
 // The editor supplies its unsaved profile and temporary file URLs to this same renderer.
 function renderPortfolio(data,files){
@@ -124,6 +150,7 @@ function renderPortfolio(data,files){
   <main id="content">${shown('home')?'':`<h1 class="sr-only">${h(document.title)}</h1>`}${content.join('')}</main>
   <footer><div class="wrap">© ${new Date().getFullYear()} ${h(p.name)}<a href="#site">Back to top ${icon('up')}</a></div></footer>`;
 
+  updateCardStars();
   const portrait=files?.get(p.portrait)||p.portrait;
   if(shown('home')){
     if(previousVisual && previousPortrait===portrait){
@@ -156,6 +183,77 @@ function resume(){
     ${p.certifications.length?'<h3>Certifications</h3>'+p.certifications.map(c=>`<p>${h(c.title)} · ${[c.issuer,c.date].filter(Boolean).map(h).join(' · ')}</p>`).join(''):''}
     <button id="print" class="btn blue">Print / Save PDF</button></div>`;
 }
+// The editor shares its pending lookups and cache with its own preview iframe.
+const releaseClient = previewMode && window.parent !== window
+  ? window.parent.portfolioReleaseClient : (typeof portfolioReleases==='undefined' ? null : portfolioReleases);
+
+function projectRepo(item){
+  return item?.autoRelease === true && releaseClient ? releaseClient.repository(item.link) : null;
+}
+
+function activeReleaseRepo(){
+  return dialog.open && dialog.dataset.kind==='project' ? projectRepo(p.projects[dialog.dataset.index]) : null;
+}
+
+function paintRelease(release){
+  if(!release)return;
+  const badge=dialog.querySelector('.release-version');
+  const zip=dialog.querySelector('.project-zip');
+  const exe=dialog.querySelector('.project-exe');
+  const notes=dialog.querySelector('.release-notes');
+  if(!badge || !zip || !exe || !notes)return;
+  badge.textContent=release.tag;
+  badge.hidden=false;
+  notes.hidden=!release.notes;
+  if(release.notes)notes.href=release.notes;
+  function update(link,url,title,bytes,platform=''){
+    link.hidden=!url;
+    if(!url){link.removeAttribute('href');return;}
+    link.href=url;
+    link.querySelector('strong').textContent=title;
+    link.querySelector('small').textContent=[platform,releaseClient.formatSize?.(bytes)].filter(Boolean).join(' · ');
+  }
+  update(exe,release.windows,'Download EXE',release.exeBytes,release.x64?'Windows x64':'Windows');
+  update(zip,release.url,release.source?'Source ZIP':'Download ZIP',release.zipBytes);
+}
+
+async function syncProjectRelease(){
+  const slug=activeReleaseRepo();
+  if(!slug || document.hidden)return;
+  const result=await releaseClient.refresh(slug);
+  // The user may have switched projects or edited the link during the request.
+  if(activeReleaseRepo()===slug)paintRelease(result?.release);
+}
+
+let releaseTimer;
+function followRelease(refresh){
+  clearInterval(releaseTimer);
+  const slug=activeReleaseRepo();
+  if(!slug)return;
+  const item=p.projects[dialog.dataset.index];
+  paintRelease(releaseClient.current(slug) || releaseClient.fallback?.(slug,item.releaseSnapshot));
+  if(!previewMode || !refresh)syncProjectRelease();
+  releaseTimer=setInterval(syncProjectRelease,releaseClient.interval);
+}
+dialog.addEventListener('close',()=>{if(!dialog.open)clearInterval(releaseTimer)});
+document.addEventListener('visibilitychange',syncProjectRelease);
+window.addEventListener('online',syncProjectRelease);
+
+function projectActions(item){
+  const slug=projectRepo(item);
+  if(!slug){
+    const link=item.link?external(item.link,'Open project '+icon('upRight'),'btn blue'):'';
+    if(!/^https?:\/\//i.test(item.downloadUrl||''))return link;
+    return '<div class="project-actions">'+link+external(item.downloadUrl,icon('download')+' Download','btn outline')+'</div>';
+  }
+  const github=external('https://github.com/'+slug,icon('github')+' GitHub','project-repo');
+  const file=(kind,style)=>'<a class="btn project-download project-'+kind+' '+style+'" hidden download>'+
+    icon('download')+'<span><strong></strong><small></small></span></a>';
+  return '<div class="release-links">'+github+
+    '<a class="release-notes" hidden target="_blank" rel="noopener noreferrer">Release notes '+icon('upRight')+'</a></div>'+
+    '<div class="project-actions release-files">'+file('exe','blue')+file('zip','outline')+'</div>';
+}
+
 function show(kind,index,refresh=false){
   const offset=dialog.scrollTop;
   dialog.dataset.kind=kind;
@@ -167,10 +265,10 @@ function show(kind,index,refresh=false){
     const gallery=shots.length?`<div class="screenshots">${shots.map((src,i)=>
       external(src,`<img src="${safePath(src)}" alt="Open screenshot ${i+1} of ${shots.length} in full size">${icon('upRight')}`)).join('')}</div>`:'';
     body=`<div class="cover">${cover(item)}${item.current?badge:''}</div>${gallery}
-      <h2 id="detail-title">${h(item.title)}</h2>${tags(item)}<p>${h(item.summary)}</p>
+      <h2 id="detail-title">${h(item.title)}${projectRepo(item)?' <span class="release-version" hidden></span>':item.releaseVersion?' <span class="release-version">'+h(item.releaseVersion)+'</span>':''}</h2>${projectRepo(item)?projectActions(item):''}${tags(item)}<p>${h(item.summary)}</p>
       ${item.method?'<h3>Approach</h3><p>'+h(item.method)+'</p>':''}
       ${item.result?`<h3>${item.current?'Next steps':'Findings'}</h3><p>${h(item.result)}</p>`:''}
-      ${item.link?external(item.link,'Open project '+icon('upRight'),'btn blue'):''}`;
+      ${projectRepo(item)?'':projectActions(item)}`;
   } else if(kind==='skill'){
     const s=p.skills[index];
     const linked=p.projects.map((item,i)=>usesSkill(item,s)?`<button class="related" data-show="project" data-id="${i}">${h(item.title)}${icon('right')}</button>`:'').join('');
@@ -186,6 +284,12 @@ function show(kind,index,refresh=false){
   if(!dialog.open) dialog.showModal();
   if(!refresh)$('.close').focus({preventScroll:true});
   dialog.scrollTop=refresh?offset:0;
+  if(!previewMode && kind==='project' && !refresh){
+    const hash=projectHash(p.projects[index]);
+    if(p.projects.filter(item=>projectHash(item)===hash).length===1 && location.hash!==hash)
+      history.replaceState(null,'',hash);
+  }
+  followRelease(refresh);
 }
 dialog.addEventListener('click',e=>{
   if(e.target.closest('.close'))return dialog.close();
@@ -279,5 +383,22 @@ async function copyEmail(){
   catch{const range=document.createRange();range.selectNodeContents($('.contact-row a'));const selection=getSelection();selection.removeAllRanges();selection.addRange(range);status.textContent='Email selected'}
   setTimeout(()=>status.textContent='',2500);
 }
-if(!previewMode)renderPortfolio(window.portfolio);
-
+function projectHash(item){
+  const name=item.title.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  return '#project/'+(name || encodeURIComponent(item.title.trim()));
+}
+function openSharedProject(){
+  if(previewMode || !location.hash.startsWith('#project/') || !$('#projects'))return;
+  const index=p.projects.findIndex(item=>projectHash(item)===location.hash);
+  if(index<0)return;
+  $('#projects').scrollIntoView({behavior:'instant'});
+  show('project',index);
+}
+if(!previewMode){
+  renderPortfolio(window.portfolio);
+  window.addEventListener('hashchange',openSharedProject);
+  dialog.addEventListener('close',()=>{
+    if(!dialog.open && location.hash.startsWith('#project/'))history.replaceState(null,'','#projects');
+  });
+  openSharedProject();
+}

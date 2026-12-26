@@ -10,7 +10,7 @@ window.portfolio = {
       "text": "#101c34"
     },
     "dark": {
-      "accent": "#ffad70",
+      "accent": "#b89aff",
       "background": "#0c1424",
       "text": "#f1f5ff"
     }
@@ -108,6 +108,24 @@ window.portfolio = {
       ]
     },
     {
+      "title": "Portfolio Studio",
+      "tools": "JavaScript, Node.js, C#, WebView2, HTML, CSS, Git",
+      "summary": "Build a portfolio in a Windows app or your browser. Preview it on desktop and mobile, then publish to GitHub Pages or export a static site.",
+      "method": "I built a visual editor for arranging sections, cropping photos and publishing to GitHub Pages. Each featured project can follow its latest GitHub release and offer separate Windows and ZIP downloads.",
+      "result": "",
+      "current": false,
+      "cover": "Sales",
+      "image": "assets/portfolio-studio-cover.png",
+      "link": "https://github.com/skiler-99/Portfolio-Studio",
+      "releaseVersion": "v1.0.4",
+      "autoRelease": true,
+      "releaseSnapshot": "{\"repo\":\"skiler-99/portfolio-studio\",\"tag\":\"v1.2.1\",\"file\":null,\"exe\":\"Portfolio-Studio-v1.2.1-Windows-x64.exe\",\"zipBytes\":0,\"exeBytes\":38296576}",
+      "screenshots": [
+        "assets/portfolio-studio-desktop.png",
+        "assets/portfolio-studio-github.png"
+      ]
+    },
+    {
       "title": "Python Arcade Classics",
       "tools": "Python, Pygame",
       "summary": "I built arcade games in Python to experiment with movement, collisions and scoring.",
@@ -143,44 +161,58 @@ window.portfolio = {
   ],
   "certifications": [
     {
+      "link": "assets/link-1d0d1192-a307-4eb9-8e6f-1e6b0e715275.pdf",
+      "title": "Data Visualisation: Empowering Business with Effective Insights",
+      "issuer": "Forage",
+      "date": "9 Apr 2026",
+      "description": "Learnt how to find insights by visualizing the data effectively."
+    },
+    {
+      "link": "https://catalog-education.oracle.com/ords/certview/sharebadge?id=9FE1FD8999823FDCC31D8057CA0A347B4813BAD474214CF4208AA20B86DB90DE",
+      "title": "Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate",
+      "issuer": "Oracle",
+      "date": "January 2026",
+      "description": "The OCI AI Foundations certification introduces beginners to AI, machine learning, deep learning, and generative AI using Oracle Cloud services."
+    },
+    {
+      "link": "https://verify.netcredential.com/roy8FE2Sp5",
+      "badge": "assets/image-2671a9cd-9a73-4cc1-8d17-fa13dc4df2f7.png",
       "title": "Generative AI Internship",
       "issuer": "Samatrix Consulting Pvt. Ltd.",
       "date": "5 Oct 2026",
-      "description": "Internship certificate for my work on document search and question answering.",
-      "link": "https://verify.netcredential.com/roy8FE2Sp5",
-      "badge": "assets/image-2671a9cd-9a73-4cc1-8d17-fa13dc4df2f7.png"
+      "description": "Internship certificate for my work on document search and question answering."
     },
     {
+      "link": "https://www.credly.com/badges/b7e73b77-e2fc-4650-a383-e77079358625/public_url",
+      "badge": "assets/image-23c21761-595d-4df5-b5ba-36951717276c.png",
       "title": "Find Insights with AI",
       "issuer": "Cisco",
       "date": "16 Jun 2026",
-      "description": "Applied thematic analysis to customer reviews to identify recurring feedback.",
-      "link": "https://www.credly.com/badges/b7e73b77-e2fc-4650-a383-e77079358625/public_url",
-      "badge": "assets/image-23c21761-595d-4df5-b5ba-36951717276c.png"
+      "description": "Applied thematic analysis to customer reviews to identify recurring feedback."
     },
     {
+      "link": "https://verify.netcredential.com/roy87vKyIC",
+      "badge": "assets/image-05a4dee6-40f8-45ca-be6c-7ddbecced822.png",
       "title": "Data Analysis using Python",
       "issuer": "Samatrix Consulting Pvt. Ltd.",
       "date": "31 Dec 2025",
-      "description": "Completed training in preparing and analyzing datasets with Python.",
-      "link": "https://verify.netcredential.com/roy87vKyIC",
-      "badge": "assets/image-05a4dee6-40f8-45ca-be6c-7ddbecced822.png"
+      "description": "Completed training in preparing and analyzing datasets with Python."
     },
     {
+      "link": "https://verify.netcredential.com/roy8y9l4wQ",
+      "badge": "assets/image-b9cf6fee-04ca-4cb8-9b18-78faa8d26d8e.png",
       "title": "Foundation to AI Data Analytics",
       "issuer": "Samatrix Consulting Pvt. Ltd.",
       "date": "31 Dec 2025",
-      "description": "Completed foundational training in artificial intelligence and data analytics.",
-      "link": "https://verify.netcredential.com/roy8y9l4wQ",
-      "badge": "assets/image-b9cf6fee-04ca-4cb8-9b18-78faa8d26d8e.png"
+      "description": "Completed foundational training in artificial intelligence and data analytics."
     },
     {
+      "link": "https://www.credly.com/badges/9960a210-891d-4986-bc00-4f141f4116a6/public_url",
+      "badge": "assets/image-4ab56b13-0f25-4b1f-86ed-5368057b39bf.png",
       "title": "Introduction to Modern AI",
       "issuer": "Cisco",
       "date": "16 Jun 2026",
-      "description": "Studied the foundations of modern AI and its practical applications.",
-      "link": "https://www.credly.com/badges/9960a210-891d-4986-bc00-4f141f4116a6/public_url",
-      "badge": "assets/image-4ab56b13-0f25-4b1f-86ed-5368057b39bf.png"
+      "description": "Studied the foundations of modern AI and its practical applications."
     }
   ]
 };

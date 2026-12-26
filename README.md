@@ -16,6 +16,16 @@ For my [Olist E-Commerce Analytics project](https://github.com/skiler-99/Ecommer
 
 [Explore the analysis and code](https://github.com/skiler-99/Ecommerce-Data-Analytics) · [View the Streamlit sales dashboard](assets/olist-overview.png)
 
+## Portfolio Studio
+
+[View the project](https://skiler-99.github.io/#project/portfolio-studio) · [GitHub](https://github.com/skiler-99/Portfolio-Studio) · [Latest downloads](https://github.com/skiler-99/Portfolio-Studio/releases/latest) · [User manual](https://github.com/skiler-99/Portfolio-Studio/blob/main/docs/USER-MANUAL.md)
+
+I built a visual portfolio editor with JavaScript, Node.js, C# and WebView2. The Windows EXE opens in its own window. The browser ZIP runs on Windows, macOS and Linux. Both editions let you preview your portfolio, publish to GitHub Pages or export a static website.
+
+[![Portfolio Studio desktop app and browser editor](assets/portfolio-studio-cover.png)](https://github.com/skiler-99/Portfolio-Studio/releases/latest)
+
+Open **Portfolio Studio** under Featured Projects to see the current stable version, release notes, file sizes and separate EXE and ZIP downloads. The buttons follow future stable releases automatically. If Windows displays **Windows protected your PC**, [check the download](https://github.com/skiler-99/Portfolio-Studio/blob/main/docs/USER-MANUAL.md#windows-protected-your-pc) before opening it.
+
 ## Other projects
 
 | Project | Focus | Tools |
@@ -36,6 +46,7 @@ cd skiler-99.github.io
 
 - [`portfolio.js`](portfolio.js) holds my profile, projects, skills, experience, education, certifications and display settings.
 - [`site.js`](site.js) renders the portfolio, project filters and detail views. [`styles.css`](styles.css) handles the responsive layout.
+- [`releases.js`](releases.js) selects the latest stable GitHub downloads and caches verified release metadata.
 - [`assets/`](assets/) contains my résumé, profile photo, dashboard screenshots, illustrations and font files.
 
 I use a separate local editor to preview changes on desktop and mobile. After I review the changed files, the editor pushes them to `main`, and GitHub Pages publishes the site.
