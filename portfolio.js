@@ -117,12 +117,13 @@ window.portfolio = {
       "cover": "Sales",
       "image": "assets/portfolio-studio-cover.png",
       "link": "https://github.com/skiler-99/Portfolio-Studio",
+      "releaseVersion": "v1.0.4",
+      "autoRelease": true,
+      "releaseSnapshot": "{\"repo\":\"skiler-99/portfolio-studio\",\"tag\":\"v1.2.1\",\"file\":null,\"exe\":\"Portfolio-Studio-v1.2.1-Windows-x64.exe\",\"zipBytes\":0,\"exeBytes\":38296576}",
       "screenshots": [
         "assets/portfolio-studio-desktop.png",
         "assets/portfolio-studio-github.png"
-      ],
-      "autoRelease": true,
-      "releaseSnapshot": "{\"repo\":\"skiler-99/portfolio-studio\",\"tag\":\"v1.0.4\",\"file\":\"Portfolio-Studio-v1.0.4.zip\",\"exe\":\"Portfolio-Studio-v1.0.4-Windows-x64.exe\",\"zipBytes\":3682398,\"exeBytes\":38135808}"
+      ]
     },
     {
       "title": "Python Arcade Classics",
@@ -159,6 +160,20 @@ window.portfolio = {
     }
   ],
   "certifications": [
+    {
+      "link": "assets/link-1d0d1192-a307-4eb9-8e6f-1e6b0e715275.pdf",
+      "title": "Data Visualisation: Empowering Business with Effective Insights",
+      "issuer": "Forage",
+      "date": "9 Apr 2026",
+      "description": "Learnt how to find insights by visualizing the data effectively."
+    },
+    {
+      "link": "",
+      "title": "Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate",
+      "issuer": "Oracle",
+      "date": "January 2026",
+      "description": "The OCI AI Foundations certification introduces beginners to AI, machine learning, deep learning, and generative AI using Oracle Cloud services."
+    },
     {
       "link": "https://verify.netcredential.com/roy8FE2Sp5",
       "badge": "assets/image-2671a9cd-9a73-4cc1-8d17-fa13dc4df2f7.png",
