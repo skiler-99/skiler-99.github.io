@@ -168,7 +168,7 @@ window.portfolio = {
       "description": "Learnt how to find insights by visualizing the data effectively."
     },
     {
-      "link": "https://catalog-education.oracle.com/ords/certview/sharebadge?id=9FE1FD8999823FDCC31D8057CA0A347B4813BAD474214CF4208AA20B86DB90DE",
+      "link": "assets/link-ca03089b-baf3-4dc4-a10c-a9d8c78b83e8.pdf",
       "title": "Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate",
       "issuer": "Oracle",
       "date": "January 2026",
