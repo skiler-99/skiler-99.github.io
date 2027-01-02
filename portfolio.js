@@ -135,6 +135,22 @@ window.portfolio = {
       "cover": "Delivery",
       "image": "assets/python-arcade.svg",
       "link": "https://github.com/skiler-99/Legacy-Projects"
+    },
+    {
+      "title": "InsightPilot AI – Business Intelligence & Decision Support Platform",
+      "tools": "Python, SQL, Pandas, NumPy, DuckDB, Streamlit, Plotly, PyArrow, ReportLab, Pytest",
+      "summary": "I developed an interactive business intelligence platform that helps users explore datasets, validate business metrics, identify trends, forecast revenue and generate analytical reports through a single interface.",
+      "method": "I integrated Python and DuckDB to process CSV, Excel and Parquet datasets. I built interactive dashboards, automated data quality checks, natural language queries, revenue forecasting and what-if scenario analysis. I also implemented traceable SQL calculations and downloadable PDF and JSON reports.",
+      "result": "Using a synthetic sales dataset, I identified duplicate transactions that changed reported revenue growth from 35.56% to 44.24% after deduplication. I validated the platform through 232 automated tests and 47 offline checks. Future improvements include live AI integrations and validation with real-world business datasets.",
+      "current": true,
+      "cover": "Sales",
+      "image": "assets/image-f817105b-69fa-49df-be84-9f386dd0a8c3.png",
+      "link": "https://github.com/skiler-99/InsightPilot-AI",
+      "releaseVersion": "v0.1.0",
+      "autoRelease": true,
+      "screenshots": [
+        "assets/image-a3ad7409-dea9-4cab-985d-6dc85ea56dbb.png"
+      ]
     }
   ],
   "experience": [
