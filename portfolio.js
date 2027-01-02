@@ -88,6 +88,10 @@ window.portfolio = {
       "details": "I use Python and NumPy for data validation and statistics, scikit-learn for machine learning and Pygame for small games."
     },
     {
+      "name": "Java",
+      "details": "I use java for writing functionalities and data structures"
+    },
+    {
       "name": "Excel",
       "details": "I use pivot tables, charts and slicers to build interactive reports. I won first place in dashboard preparation and presentation at Data Vista 2026."
     },
@@ -157,7 +161,7 @@ window.portfolio = {
     },
     {
       "title": "Python Arcade Classics",
-      "tools": "Python, Pygame",
+      "tools": "Python, Pygame, java",
       "summary": "I built arcade games in Python to experiment with movement, collisions and scoring.",
       "method": "I used Pygame to process keyboard input, update positions and check collisions on each frame. I added score tracking and adjusted the difficulty as the player progressed.",
       "result": "",
