@@ -1,31 +1,31 @@
 // Updated by the portfolio editor. Keep the data in JSON format.
 window.portfolio = {
   "appearance": {
-    "theme": "dark",
+    "theme": "light",
     "headingFont": "jakarta",
     "bodyFont": "jakarta",
     "light": {
-      "accent": "#0d7663",
-      "background": "#f5fcf9",
-      "text": "#102f29"
+      "accent": "#2261f6",
+      "background": "#ffffff",
+      "text": "#101c34"
     },
     "dark": {
-      "accent": "#6adcf5",
-      "background": "#0b1b1c",
-      "text": "#def9ef"
+      "accent": "#62d9e9",
+      "background": "#0c1424",
+      "text": "#f1f5ff"
     },
-    "template": "console",
+    "template": "classic",
     "palettes": {
-      "classic": {
+      "console": {
         "light": {
-          "accent": "#2261f6",
-          "background": "#ffffff",
-          "text": "#101c34"
+          "accent": "#0d7663",
+          "background": "#f5fcf9",
+          "text": "#102f29"
         },
         "dark": {
-          "accent": "#62d9e9",
-          "background": "#0c1424",
-          "text": "#f1f5ff"
+          "accent": "#6adcf5",
+          "background": "#0b1b1c",
+          "text": "#def9ef"
         }
       }
     }
@@ -74,9 +74,9 @@ window.portfolio = {
   "github": "https://github.com/skiler-99",
   "otherSocial": "https://www.youtube.com/@SkilerWorlds",
   "portraitCrop": {
-    "zoom": 1.79,
+    "zoom": 1,
     "x": 49,
-    "y": 30
+    "y": 29
   },
   "skills": [
     {
