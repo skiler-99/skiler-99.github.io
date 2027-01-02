@@ -1,19 +1,20 @@
 // Updated by the portfolio editor. Keep the data in JSON format.
 window.portfolio = {
   "appearance": {
-    "theme": "dark",
-    "headingFont": "jakarta",
+    "theme": "light",
+    "headingFont": "arial",
     "bodyFont": "jakarta",
     "light": {
-      "accent": "#087889",
-      "background": "#6d3737",
+      "accent": "#2261f6",
+      "background": "#ffffff",
       "text": "#101c34"
     },
     "dark": {
-      "accent": "#b89aff",
+      "accent": "#62d9e9",
       "background": "#0c1424",
       "text": "#f1f5ff"
-    }
+    },
+    "template": "classic"
   },
   "sections": [
     {
@@ -51,6 +52,7 @@ window.portfolio = {
   "status": "Open to opportunities",
   "location": "Bhopal, India",
   "portrait": "assets/sahil-profile-transparent.png",
+  "widgets": "auto",
   "resume": "assets/resume-533d1fc4-bbcb-46a7-91a8-4941a667f648.pdf",
   "email": "sahilkt345@gmail.com",
   "phone": "",
@@ -108,6 +110,21 @@ window.portfolio = {
       ]
     },
     {
+      "title": "InsightPilot AI – Business Intelligence & Decision Support Platform",
+      "tools": "Python, SQL, Pandas, NumPy, DuckDB, Streamlit, Plotly, PyArrow, ReportLab, Pytest",
+      "summary": "I developed an interactive business intelligence platform that helps users explore datasets, validate business metrics, identify trends, forecast revenue and generate analytical reports through a single interface.",
+      "method": "I integrated Python and DuckDB to process CSV, Excel and Parquet datasets. I built interactive dashboards, automated data quality checks, natural language queries, revenue forecasting and what-if scenario analysis. I also implemented traceable SQL calculations and downloadable PDF and JSON reports.",
+      "result": "Using a synthetic sales dataset, I identified duplicate transactions that changed reported revenue growth from 35.56% to 44.24% after deduplication. I validated the platform through 232 automated tests and 47 offline checks. Future improvements include live AI integrations and validation with real-world business datasets.",
+      "current": true,
+      "cover": "Sales",
+      "image": "assets/image-f817105b-69fa-49df-be84-9f386dd0a8c3.png",
+      "link": "https://github.com/skiler-99/InsightPilot-AI",
+      "autoRelease": true,
+      "screenshots": [
+        "assets/image-a3ad7409-dea9-4cab-985d-6dc85ea56dbb.png"
+      ]
+    },
+    {
       "title": "Portfolio Studio",
       "tools": "JavaScript, Node.js, C#, WebView2, HTML, CSS, Git",
       "summary": "Build a portfolio in a Windows app or your browser. Preview it on desktop and mobile, then publish to GitHub Pages or export a static site.",
@@ -117,7 +134,6 @@ window.portfolio = {
       "cover": "Sales",
       "image": "assets/portfolio-studio-cover.png",
       "link": "https://github.com/skiler-99/Portfolio-Studio",
-      "releaseVersion": "v1.0.4",
       "autoRelease": true,
       "releaseSnapshot": "{\"repo\":\"skiler-99/portfolio-studio\",\"tag\":\"v1.2.1\",\"file\":null,\"exe\":\"Portfolio-Studio-v1.2.1-Windows-x64.exe\",\"zipBytes\":0,\"exeBytes\":38296576}",
       "screenshots": [
@@ -135,22 +151,6 @@ window.portfolio = {
       "cover": "Delivery",
       "image": "assets/python-arcade.svg",
       "link": "https://github.com/skiler-99/Legacy-Projects"
-    },
-    {
-      "title": "InsightPilot AI – Business Intelligence & Decision Support Platform",
-      "tools": "Python, SQL, Pandas, NumPy, DuckDB, Streamlit, Plotly, PyArrow, ReportLab, Pytest",
-      "summary": "I developed an interactive business intelligence platform that helps users explore datasets, validate business metrics, identify trends, forecast revenue and generate analytical reports through a single interface.",
-      "method": "I integrated Python and DuckDB to process CSV, Excel and Parquet datasets. I built interactive dashboards, automated data quality checks, natural language queries, revenue forecasting and what-if scenario analysis. I also implemented traceable SQL calculations and downloadable PDF and JSON reports.",
-      "result": "Using a synthetic sales dataset, I identified duplicate transactions that changed reported revenue growth from 35.56% to 44.24% after deduplication. I validated the platform through 232 automated tests and 47 offline checks. Future improvements include live AI integrations and validation with real-world business datasets.",
-      "current": true,
-      "cover": "Sales",
-      "image": "assets/image-f817105b-69fa-49df-be84-9f386dd0a8c3.png",
-      "link": "https://github.com/skiler-99/InsightPilot-AI",
-      "releaseVersion": "v0.1.0",
-      "autoRelease": true,
-      "screenshots": [
-        "assets/image-a3ad7409-dea9-4cab-985d-6dc85ea56dbb.png"
-      ]
     }
   ],
   "experience": [
